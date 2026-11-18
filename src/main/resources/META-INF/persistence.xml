@@ -6,7 +6,7 @@
     <persistence-unit name="default" transaction-type="JTA">
         <jta-data-source>jdbc/ParkingLotResource</jta-data-source>
         <class>org.example.parkinglot.entities.User</class>
-        <class>org.example.parkinglot.entities.Cars</class>
+        <class>org.example.parkinglot.entities.Car</class>
 
         <properties>
 

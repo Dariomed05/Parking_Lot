@@ -16,14 +16,12 @@ public class UsersBean
     @PersistenceContext
     EntityManager entityManager;
 
-    public List<UserDto> findAllUsers()
-    {
+    public List<UserDto> findAllUsers() {
         List<User> users = entityManager.createQuery("SELECT u FROM User u", User.class).getResultList();
         List<UserDto> userDtoList = new ArrayList<>();
 
-        for (User user : users)
-        {
-            userDtoList.add(new UserDto(user.getUsername(), user.getEmail()));
+        for (User user : users) {
+            userDtoList.add(new UserDto(user.getId(), user.getUsername(), user.getEmail()));
         }
 
         return userDtoList;
