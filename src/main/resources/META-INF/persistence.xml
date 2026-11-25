@@ -7,12 +7,10 @@
         <jta-data-source>jdbc/ParkingLotResource</jta-data-source>
         <class>org.example.parkinglot.entities.User</class>
         <class>org.example.parkinglot.entities.Car</class>
+        <class>org.example.parkinglot.entities.UserGroup</class>
 
         <properties>
-
             <property name="eclipselink.ddl-generation" value="create-or-extend-tables" />
-
         </properties>
-
     </persistence-unit>
 </persistence>
