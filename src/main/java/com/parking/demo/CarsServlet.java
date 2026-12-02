@@ -18,7 +18,8 @@ import java.util.List;
         httpMethodConstraints = {@HttpMethodConstraint(value = "POST", rolesAllowed = {"WRITE_CARS"})}
 )
 @WebServlet(name = "Cars", value = "/Cars")
-public class CarsServlet extends HttpServlet {
+public class CarsServlet extends HttpServlet
+{
 
     @Inject
     CarsBean carsBean;
@@ -35,10 +36,12 @@ public class CarsServlet extends HttpServlet {
 
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws
-            ServletException, IOException {
+            ServletException, IOException
+    {
 
         String[] carIdsAsString = request.getParameterValues("car_ids");
-        if (carIdsAsString != null) {
+        if (carIdsAsString != null)
+        {
             List<Long> carIds = new ArrayList<>();
             for (String carIdString : carIdsAsString) {
                 carIds.add(Long.parseLong(carIdString));

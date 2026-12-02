@@ -15,19 +15,23 @@ public class CarDto
         this.ownerName = ownerName;
     }
 
-    public Long getId() {
+    public Long getId()
+    {
         return id;
     }
 
-    public String getLicensePlate() {
+    public String getLicensePlate()
+    {
         return licensePlate;
     }
 
-    public String getParkingSpot() {
+    public String getParkingSpot()
+    {
         return parkingSpot;
     }
 
-    public String getOwnerName() {
+    public String getOwnerName()
+    {
         return ownerName;
     }
 }

@@ -19,26 +19,31 @@ public class User {
     @Column(name = "email")
     private String email;
 
-    public String getEmail() {
+    public String getEmail()
+    {
         return email;
     }
 
-    public void setEmail(String email) {
+    public void setEmail(String email)
+    {
         this.email = email;
     }
 
-    public String getPassword() {
+    public String getPassword()
+    {
         return password;
     }
 
-    public void setPassword(String password) {
+    public void setPassword(String password)
+    {
         this.password = password;
     }
 
     @Column(name = "password")
     private String password;
 
-    public String getUsername() {
+    public String getUsername()
+    {
         return username;
     }
 

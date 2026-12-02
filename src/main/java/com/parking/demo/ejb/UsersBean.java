@@ -14,7 +14,8 @@ import java.util.List;
 import java.util.logging.Logger;
 
 @Stateless
-public class UsersBean {
+public class UsersBean
+{
 
     private static final Logger LOG = Logger.getLogger(UsersBean.class.getName());
 
@@ -24,19 +25,22 @@ public class UsersBean {
     @Inject
     PasswordBean passwordBean;
 
-    public List<UserDto> findAllUsers() {
+    public List<UserDto> findAllUsers()
+    {
         LOG.info("findAllUsers");
         List<User> users = entityManager.createQuery("SELECT u FROM User u", User.class).getResultList();
         List<UserDto> userDtoList = new ArrayList<>();
 
-        for (User user : users) {
+        for (User user : users)
+        {
             userDtoList.add(new UserDto(user.getId(), user.getUsername(), user.getEmail()));
         }
 
         return userDtoList;
     }
 
-    public void createUser(String username, String email, String password, Collection<String> groups) {
+    public void createUser(String username, String email, String password, Collection<String> groups)
+    {
         LOG.info("createUser");
         User newUser = new User();
         newUser.setUsername(username);
@@ -46,7 +50,8 @@ public class UsersBean {
         assignGroupsToUser(username, groups);
     }
 
-    private void assignGroupsToUser(String username, Collection<String> groups) {
+    private void assignGroupsToUser(String username, Collection<String> groups)
+    {
         LOG.info("assignGroupsToUser");
         for (String group : groups) {
             UserGroup userGroup = new UserGroup();
@@ -54,5 +59,14 @@ public class UsersBean {
             userGroup.setUserGroup(group);
             entityManager.persist(userGroup);
         }
+    }
+
+    public Collection<String> findUsernamesByUserIds(Collection<Long> userIds)
+    {
+        List<String> usernames = entityManager
+                .createQuery("SELECT u.username FROM User u WHERE u.id IN :userIds", String.class)
+                .setParameter("userIds", userIds)
+                .getResultList();
+        return usernames;
     }
 }

@@ -51,4 +51,17 @@ public class Car {
     public void setLicensePlate(String licensePlate) {
         this.licensePlate = licensePlate;
     }
+
+    @OneToOne(mappedBy = "car", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    private CarPhoto photo;
+
+    public CarPhoto getPhoto()
+    {
+        return photo;
+    }
+
+    public void setPhoto(CarPhoto photo)
+    {
+        this.photo = photo;
+    }
 }

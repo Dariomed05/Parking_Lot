@@ -8,7 +8,8 @@ import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "usergroups")
-public class UserGroup {
+public class UserGroup
+{
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
